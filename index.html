@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ironfuelbox.vercel.app</title>
+    <meta name="description"
+        content="Iron Fuel Box: protein, creatine and gym supplements. Instant UPI and cash on delivery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="ifb.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-in">
+            <div class="logo">IRON<b>FUEL</b> BOX</div>
+            <button class="cart-pill" id="cartBtn">Cart <span id="cartCount">0</span></button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-in">
+            <div class="eyebrow">Built for lifters</div>
+            <h1>Fuel And<br><span>grind.</span></h1>
+            <p>Enjoy high quality gym items like protein, creatine and OTS, with hassle free Instant UPI or Cash
+                On Delivery.</p>
+            <a class="hero-cta" href="#shop">Shop now</a>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="n">100%</div>
+                    <div class="l">Trusted by lifters</div>
+                </div>
+                <div class="stat">
+                    <div class="n">COD</div>
+                    <div class="l">Cash on delivery</div>
+                </div>
+                <div class="stat">
+                    <div class="n">UPI</div>
+                    <div class="l">Pay instantly</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="wrap" id="shop">
+        <div class="sec-head">
+            <h2>The Lineup</h2>
+            <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+    </main>
+
+    <section class="connect-sec" id="connect" aria-label="Let's connect">
+        <div class="wrap">
+            <div class="connect-box">
+                <div class="connect-kicker">Direct Support & Updates</div>
+                <h2 class="connect-title">LET'S <span>CONNECT</span></h2>
+                <div class="social-row">
+                    <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                        </svg>
+                    </a>
+                    <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M5.5 4.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM3.9 9.2h3.2V20H3.9V9.2zm5.3 0h3.1v1.5h.04c.43-.82 1.5-1.68 3.08-1.68 3.3 0 3.9 2.17 3.9 5V20h-3.2v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48V20H9.2V9.2z" />
+                        </svg>
+                    </a>
+                    <a class="social-link" href="https://x.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                </div>
+                <a class="connect-phone" href="tel:+918088759352">+91 80887 59352</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail" id="detail" aria-label="Product details">
+        <div class="detail-top">
+            <button class="back" id="detailBack">← Back</button>
+            <button class="cart-pill" id="detailCartBtn">Cart <span id="detailCartCount">0</span></button>
+        </div>
+        <div class="detail-body" id="detailBody">
+            <div class="detail-inner">
+                <div id="detailMedia"></div>
+                <div class="detail-info">
+                    <div class="cat" id="detailCat"></div>
+                    <h2 id="detailName" class="detail-title"></h2>
+                    <div class="detail-price" id="detailPrice"></div>
+                    <div class="detail-stock" id="detailStock"></div>
+                    <p class="detail-desc" id="detailDesc"></p>
+                    <ul class="detail-list" id="detailList"></ul>
+                    <div class="qty-row">
+                        <span>Quantity</span>
+                        <div class="qty">
+                            <button id="qMinus" aria-label="Decrease quantity">−</button>
+                            <span id="qVal">1</span>
+                            <button id="qPlus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="detail-actions">
+            <button class="btn ghost" id="detailAdd">Add to cart</button>
+            <button class="btn" id="detailBuy">Buy now</button>
+        </div>
+    </section>
+
+    <button class="bar" id="stickyBar" aria-label="Open cart">
+        <span class="l"><span id="barCount">0</span> item(s) in cart</span>
+        <span class="r" id="barTotal">₹0</span>
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="panel" id="panel" aria-label="Cart and checkout">
+        <div class="panel-head">
+            <h2 id="panelTitle">Cart</h2>
+            <button class="close" id="closePanel" aria-label="Close">×</button>
+        </div>
+
+        <div class="scroll" id="cartView">
+            <div id="items"></div>
+        </div>
+        <div class="totals" id="totals">
+            <div class="row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div class="row total"><span>Total</span><span id="total">₹0</span></div>
+            <button class="btn" id="toCheckout" disabled>Checkout</button>
+        </div>
+
+        <div class="scroll" id="checkoutView" hidden>
+            <div class="order-sum" id="orderSummary"></div>
+            <form id="orderForm" novalidate>
+                <label>Full name<input name="name" autocomplete="name"></label>
+                <label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+                        placeholder="10-digit mobile"></label>
+                <label>Address<textarea name="address" autocomplete="street-address"
+                        placeholder="House no, street, area, city, PIN"></textarea></label>
+                <div class="coupon">
+                    <label for="couponInput">Coupon code</label>
+                    <div class="coupon-row">
+                        <input id="couponInput" name="coupon" autocomplete="off" placeholder="Enter code">
+                        <button type="button" class="btn small" id="applyCoupon">Apply</button>
+                    </div>
+                    <div class="coupon-msg" id="couponMsg"></div>
+                </div>
+                <fieldset>
+                    <legend>Payment method</legend>
+                    <div class="pay">
+                        <label><input type="radio" name="pay" value="cod" checked> Cash on delivery (+₹20)</label>
+                        <label><input type="radio" name="pay" value="upi"> Instant UPI (Free)</label>
+                    </div>
+                </fieldset>
+                <div class="err" id="formErr"></div>
+                <button type="submit" class="btn" id="placeOrder">Place order</button>
+                <button type="button" class="btn ghost" id="backToCart">Back to cart</button>
+            </form>
+            <p class="note">Orders can be cancelled within 24 hours of placement. COD carries a flat ₹20 handling fee
+                applied after discounts. Orders are sent directly to the shop owner on WhatsApp.</p>
+        </div>
+
+        <div class="scroll" id="doneView" hidden>
+            <div class="done">
+                <h2>Order placed</h2>
+                <div id="doneText"></div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+        <span class="logo">IRON<b>FUEL</b> BOX</span>
+        <p class="credit">All rights reserved @adishe77y | IFB</p>
+        <p class="disclaimer">
+            We sell 100% genuine, original products from the most trusted brands used by lifters and gym goers
+            every day. Every item is sourced directly for guaranteed authenticity and quality.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
