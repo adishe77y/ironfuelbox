@@ -12,28 +12,28 @@ const COUPONS = {
 };
 
 const PRODUCTS = [
-  { id: 01, name: "WELLCORE CREATINE (122G)", category: "Creatine", image: "c01.png", mrp: 699, discount: 22, stock: 80,
+  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, discount: 22, stock: 80,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Watermelon Wave flavour", "122g pack (33 servings)"] },
-  { id: 02, name: "WELLCORE CREATINE (122G)", category: "Creatine", image: "c02.png", mrp: 699, discount: 21, stock: 20,
+  { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, discount: 21, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Kiwi Kick flavour", "122g pack (33 servings)"] },
-  { id: 03, name: "WELLCORE CREATINE (122G)", category: "Creatine", image: "c03.png", mrp: 699, discount: 21.5, stock: 20,
+  { id: 3, name: "WELLCORE CREATINE FRUIT FUSION (122G)", category: "Creatine", image: "c03.png", mrp: 699, discount: 21.5, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Fruit Fusion flavour", "122g pack (33 servings)"] },
-  { id: 011, name: "NUTS'MOR PROTEIN OATS (YOGURT BERRY)", category: "OTS", image: "o01.png", mrp: 699, discount: 21.4, stock: 20,
-    desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fiber breakfast.",
-    highlights: ["23g protein per serving (goodness of whey)", "Yogurt Berry flavour, rich in fiber", "No artificial sweeteners or preservatives"] },
-  { id: 012, name: "NUTS'MOR PROTEIN OATS (PINA COLADA)", category: "OTS", image: "o02.png", mrp: 699, discount: 21.8, stock: 35,
-    desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fiber breakfast.",
-    highlights: ["23g protein per serving (goodness of whey)", "Pina Colada flavour, rich in fiber", "No artificial sweeteners or preservatives"] }
+  { id: 4, name: "NUTS'MOR PROTEIN OATS (YOGURT BERRY)", category: "OATS", image: "o01.png", mrp: 699, discount: 21.4, stock: 20,
+    desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fibre breakfast.",
+    highlights: ["23g protein per serving (goodness of whey)", "Yogurt Berry flavour, rich in fibre", "No artificial sweeteners or preservatives"] },
+  { id: 5, name: "NUTS'MOR PROTEIN OATS (PIÑA COLADA)", category: "OATS", image: "o02.png", mrp: 699, discount: 21.8, stock: 35,
+    desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fibre breakfast.",
+    highlights: ["23g protein per serving (goodness of whey)", "Piña Colada flavour, rich in fibre", "No artificial sweeteners or preservatives"] }
 ];
 
 PRODUCTS.forEach(p => {
   p.price = Math.round(p.mrp * (1 - p.discount / 100));
 });
 
-const CATEGORIES = ["All", "Protein", "Creatine", "OTS", "Others"];
+const CATEGORIES = ["All", "Protein", "Creatine", "OATS", "Others"];
 let activeCategory = "All";
 let cart = {};
 let buyNowItem = null;
@@ -46,8 +46,9 @@ const $ = id => document.getElementById(id);
 const fmt = n => "₹" + n.toLocaleString("en-IN");
 const findProduct = id => PRODUCTS.find(x => x.id === id);
 const inCart = id => (cart[id] || 0) > 0;
-const maxFor = p => MAX_QTY;
-const limitMsg = p => "Maximum " + MAX_QTY + " per item";
+const maxFor = p => Math.max(0, Math.min(MAX_QTY, p.stock));
+const limitMsg = p => "Maximum " + maxFor(p) + " per item";
+const unitCount = () => Object.values(cart).reduce((s, q) => s + q, 0);
 
 function textEl(tag, cls, text) {
   const e = document.createElement(tag);
@@ -63,15 +64,21 @@ function pushHistory() {
   }
 }
 
+function isAnyOpen() {
+  return $("detail").classList.contains("open") || $("panel").classList.contains("open");
+}
+
 function finishClose() {
-  const open = $("detail").classList.contains("open") || $("panel").classList.contains("open");
-  if (!open && historyPushed) {
+  if (!isAnyOpen() && historyPushed) {
     historyPushed = false;
     history.back();
   }
 }
 
-// Closes the top layer when the phone's back gesture or browser back button is used
+function syncScrollLock() {
+  document.body.classList.toggle("locked", isAnyOpen());
+}
+
 window.addEventListener("popstate", () => {
   historyPushed = false;
   if ($("panel").classList.contains("open")) closePanel(true);
@@ -86,10 +93,10 @@ function makeMedia(p, cls) {
     img.src = p.image;
     img.alt = p.name;
     img.loading = "lazy";
-    img.onerror = () => { img.remove(); wrap.textContent = p.emoji; };
+    img.onerror = () => { img.remove(); wrap.textContent = p.category; };
     wrap.appendChild(img);
   } else {
-    wrap.textContent = p.emoji;
+    wrap.textContent = p.category;
   }
   return wrap;
 }
@@ -135,7 +142,7 @@ function stockText(p) {
 
 function cartButtonLabel(p) {
   if (p.stock === 0) return "Sold out";
-  return inCart(p.id) ? "Remove from cart" : "Add to cart";
+  return inCart(p.id) ? "Remove" : "Add to cart";
 }
 
 function renderTabs() {
@@ -154,7 +161,7 @@ function renderGrid() {
   const list = PRODUCTS.filter(p => activeCategory === "All" || p.category === activeCategory);
   $("grid").innerHTML = "";
   if (!list.length) {
-    $("grid").appendChild(textEl("div", "empty", "Product will comming soon"));
+    $("grid").appendChild(textEl("div", "empty", "New products are on the way. Check back soon."));
     return;
   }
   list.forEach(p => {
@@ -195,7 +202,7 @@ function toast(msg) {
 function openDetail(id) {
   const p = findProduct(id);
   detailId = id;
-  detailQty = Math.min(cart[id] || 1, maxFor(p));
+  detailQty = Math.max(1, Math.min(cart[id] || 1, maxFor(p)));
 
   $("detailCat").textContent = p.category;
   $("detailName").textContent = p.name;
@@ -216,6 +223,7 @@ function openDetail(id) {
 
   renderDetailState();
   $("detail").classList.add("open");
+  syncScrollLock();
   pushHistory();
   $("detailBody").scrollTop = 0;
 }
@@ -238,6 +246,7 @@ function renderDetailState() {
 function closeDetail(fromPop = false) {
   $("detail").classList.remove("open");
   detailId = null;
+  syncScrollLock();
   if (!fromPop) finishClose();
 }
 
@@ -328,12 +337,12 @@ function totals(list = lines(), payMethod = null) {
 function updateCart() {
   const ls = lines();
   const t = totals(ls);
-  const itemCount = ls.length;
-  $("cartCount").textContent = itemCount;
-  $("detailCartCount").textContent = itemCount;
-  $("barCount").textContent = itemCount;
+  const units = unitCount();
+  $("cartCount").textContent = units;
+  $("detailCartCount").textContent = units;
+  $("barCount").textContent = units;
   $("barTotal").textContent = fmt(t.total);
-  $("stickyBar").classList.toggle("show", itemCount > 0 && !$("panel").classList.contains("open"));
+  $("stickyBar").classList.toggle("show", ls.length > 0 && !$("panel").classList.contains("open"));
 
   $("items").innerHTML = "";
   if (!ls.length) {
@@ -394,6 +403,7 @@ function openPanel() {
   $("panel").classList.add("open");
   $("overlay").classList.add("open");
   $("stickyBar").classList.remove("show");
+  syncScrollLock();
   pushHistory();
 }
 
@@ -401,6 +411,7 @@ function closePanel(fromPop = false) {
   $("panel").classList.remove("open");
   $("overlay").classList.remove("open");
   buyNowItem = null;
+  syncScrollLock();
   updateCart();
   if (!fromPop) finishClose();
 }
@@ -512,13 +523,17 @@ document.querySelectorAll('input[name="pay"]').forEach(radio => {
 });
 
 function validate(f) {
-  if (!f.name.value.trim()) return "Please enter your name.";
+  const name = f.elements.namedItem("name").value.trim();
+  const phoneRaw = f.elements.namedItem("phone").value;
+  const address = f.elements.namedItem("address").value.trim();
 
-  let phone = f.phone.value.replace(/\D/g, "");
+  if (!name) return "Please enter your name.";
+
+  let phone = phoneRaw.replace(/\D/g, "");
   if (phone.length === 12 && phone.startsWith("91")) phone = phone.slice(2);
   if (!/^[6-9]\d{9}$/.test(phone)) return "Enter a valid 10-digit mobile number.";
 
-  if (f.address.value.trim().length < 10) return "Please enter a full delivery address.";
+  if (address.length < 10) return "Please enter a full delivery address.";
   return "";
 }
 
@@ -529,7 +544,10 @@ $("orderForm").onsubmit = e => {
   $("formErr").textContent = err;
   if (err) return;
 
-  const method = f.pay.value;
+  const name = f.elements.namedItem("name").value.trim();
+  const phone = f.elements.namedItem("phone").value.trim();
+  const address = f.elements.namedItem("address").value.trim();
+  const method = f.elements.namedItem("pay").value;
   const items = orderLines();
   const t = totals(items, method);
   const orderId = "IF" + Date.now().toString().slice(-6);
@@ -547,11 +565,9 @@ Total: ${fmt(t.total)}
 Payment: ${payLabel}
 Cancellation: Allowed within 24 hours on WhatsApp.
 
-Name: ${f.name.value.trim()}
-Phone: ${f.phone.value.trim()}
-Address: ${f.address.value.trim()}`;
-
-  window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+Name: ${name}
+Phone: ${phone}
+Address: ${address}`;
 
   const box = $("doneText");
   box.innerHTML = "";
@@ -571,6 +587,10 @@ Address: ${f.address.value.trim()}`;
   setCouponMsg("", "", false);
   updateCart();
   showView("done");
+
+  const waUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const win = window.open(waUrl, "_blank");
+  if (!win) window.location.href = waUrl;
 };
 
 function enableSwipeBack(el, onBack) {
@@ -590,7 +610,6 @@ function enableSwipeBack(el, onBack) {
     const t = e.changedTouches[0];
     const dx = t.clientX - sx;
     const dy = t.clientY - sy;
-    // Must be a quick, mostly horizontal swipe to the right
     if (dx > 70 && dx > Math.abs(dy) * 1.5 && Date.now() - st < 700) onBack();
   }, { passive: true });
 }
@@ -605,112 +624,91 @@ enableSwipeBack($("panel"), () => {
   }
 });
 
-renderTabs();
-renderGrid();
-updateCart();
-
-const OFFERS = [
-  {
-    tag: "Free UPI payment",
-    title: "Pay <span>Instantly</span>",
-    text: "Pay by UPI with no extra fee. Cash on delivery adds ₹20.",
-    cta: "Shop now"
-  },
-  {
-    tag: "Coupon code",
-    title: "Get <span>10% Off</span>",
-    text: "Enter code IRON10 at checkout to save on your order.",
-    cta: "Shop now"
-  },
-  {
-    tag: "Creatine deal",
-    title: "Up to <span>22% Off</span>",
-    text: "WellCore Creatine, 122g with 33 servings. Watermelon, Kiwi and Fruit Fusion.",
-    cta: "View creatine"
-  },
-  {
-    tag: "Protein oats deal",
-    title: "Up to <span>22% Off</span>",
-    text: "Nuts'mor Protein Oats with 23g whey protein. Yogurt Berry and Pina Colada.",
-    cta: "View oats"
-  },
-  {
-    tag: "100% genuine",
-    title: "Authentic <span>Only</span>",
-    text: "Every item is sourced directly from trusted brands for quality you can trust.",
-    cta: "Shop now"
-  }
+const ADS = [
+  { image: "ad1.png", alt: "Creatine deal", link: "#shop" },
+  { image: "ad2.png", alt: "Protein oats deal", link: "#shop" },
+  { image: "ad3.png", alt: "Free UPI payment", link: "#shop" }
 ];
+const AD_INTERVAL = 3000;
+let adIndex = 0;
+let adTimer = null;
 
-const AUTO_MS = 4000;
-let offerIndex = 0;
-let offerTimer = null;
-
-function renderOffers() {
-  const track = $("offersTrack");
-  const dots = $("offersDots");
+function renderAds() {
+  const track = $("adsTrack");
+  const dots = $("adsDots");
   track.innerHTML = "";
   dots.innerHTML = "";
 
-  OFFERS.forEach((o, i) => {
-    const slide = document.createElement("div");
-    slide.className = "offer";
+  ADS.forEach((ad, i) => {
+    const a = document.createElement("a");
+    a.className = "ad";
+    a.href = ad.link;
 
-    const inner = document.createElement("div");
-    inner.className = "offer-in";
-    inner.appendChild(textEl("div", "tag", o.tag));
-
-    const h = document.createElement("h3");
-    h.innerHTML = o.title;
-    inner.appendChild(h);
-
-    inner.appendChild(textEl("p", "", o.text));
-
-    const a = textEl("a", "offer-cta", o.cta);
-    a.href = "#shop";
-    inner.appendChild(a);
-
-    slide.appendChild(inner);
-    track.appendChild(slide);
+    const img = document.createElement("img");
+    img.src = ad.image;
+    img.alt = ad.alt;
+    img.loading = i === 0 ? "eager" : "lazy";
+    img.onerror = () => {
+      img.remove();
+      a.classList.add("ad-fallback");
+      a.textContent = ad.alt;
+    };
+    a.appendChild(img);
+    track.appendChild(a);
 
     const dot = document.createElement("button");
     dot.setAttribute("aria-label", "Show offer " + (i + 1));
-    dot.onclick = () => { goOffer(i); restartOfferTimer(); };
+    dot.onclick = () => { goAd(i); startAds(); };
     dots.appendChild(dot);
   });
-  goOffer(0);
+
+  goAd(0);
 }
 
-function goOffer(i) {
-  offerIndex = (i + OFFERS.length) % OFFERS.length;
-  $("offersTrack").style.transform = "translateX(-" + offerIndex * 100 + "%)";
-  [...$("offersDots").children].forEach((d, idx) =>
-    d.classList.toggle("on", idx === offerIndex)
-  );
+function goAd(i) {
+  adIndex = (i + ADS.length) % ADS.length;
+  $("adsTrack").style.transform = "translateX(-" + adIndex * 100 + "%)";
+  [...$("adsDots").children].forEach((d, idx) => d.classList.toggle("on", idx === adIndex));
 }
 
-function restartOfferTimer() {
-  clearInterval(offerTimer);
-  offerTimer = setInterval(() => goOffer(offerIndex + 1), AUTO_MS);
-}
-
-const offersEl = document.querySelector(".offers");
-offersEl.addEventListener("mouseenter", () => clearInterval(offerTimer));
-offersEl.addEventListener("mouseleave", restartOfferTimer);
-
-let touchX = null;
-offersEl.addEventListener("touchstart", e => {
-  touchX = e.touches[0].clientX;
-  clearInterval(offerTimer);
-}, { passive: true });
-offersEl.addEventListener("touchend", e => {
-  if (touchX !== null) {
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) goOffer(offerIndex + (dx < 0 ? 1 : -1));
+function startAds() {
+  clearInterval(adTimer);
+  if (ADS.length > 1) {
+    adTimer = setInterval(() => goAd(adIndex + 1), AD_INTERVAL);
   }
-  touchX = null;
-  restartOfferTimer();
+}
+
+const adsEl = document.querySelector(".ads");
+let adTouchX = null;
+
+adsEl.addEventListener("pointerenter", e => {
+  if (e.pointerType === "mouse") clearInterval(adTimer);
+});
+adsEl.addEventListener("pointerleave", e => {
+  if (e.pointerType === "mouse") startAds();
 });
 
-renderOffers();
-restartOfferTimer();
+adsEl.addEventListener("touchstart", e => {
+  adTouchX = e.touches[0].clientX;
+  clearInterval(adTimer);
+}, { passive: true });
+
+adsEl.addEventListener("touchend", e => {
+  if (adTouchX !== null) {
+    const dx = e.changedTouches[0].clientX - adTouchX;
+    if (Math.abs(dx) > 40) goAd(adIndex + (dx < 0 ? 1 : -1));
+  }
+  adTouchX = null;
+  startAds();
+});
+
+adsEl.addEventListener("touchcancel", () => {
+  adTouchX = null;
+  startAds();
+});
+
+renderTabs();
+renderGrid();
+updateCart();
+renderAds();
+startAds();
