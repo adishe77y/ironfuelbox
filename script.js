@@ -8,7 +8,7 @@ const MAX_QTY = 5;
 const COD_FEE = 20;
 
 const COUPONS = {
-  IRON10: { percent: 10 }
+  IRON100: { percent: 100 }
 };
 
 const PRODUCTS = [
