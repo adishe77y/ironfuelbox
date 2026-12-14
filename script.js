@@ -625,9 +625,10 @@ enableSwipeBack($("panel"), () => {
 });
 
 const ADS = [
-  { image: "ad1.png", alt: "Creatine deal", link: "#shop" },
-  { image: "ad2.png", alt: "Protein oats deal", link: "#shop" },
-  { image: "ad3.png", alt: "Free UPI payment", link: "#shop" }
+  { image: "ad1.png", alt: "Opening offer", link: "#shop" },
+  { image: "ad2.png", alt: "Free UPI payment", link: "#shop" },
+  { image: "ad3.png", alt: "Christmas", link: "#shop" },
+  { image: "ad4.png", alt: "Lot mall", link: "#shop" }
 ];
 const AD_INTERVAL = 3000;
 let adIndex = 0;
