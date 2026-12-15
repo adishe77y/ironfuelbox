@@ -330,8 +330,8 @@ function totals(list = lines(), payMethod = null) {
   const subtotal = list.reduce((s, l) => s + l.p.price * l.qty, 0);
   const discount = couponDiscount(subtotal);
   const afterDiscount = Math.max(0, subtotal - discount);
-  const codFee = payMethod === "cod" && afterDiscount > 0 ? COD_FEE : 0;
-  return { subtotal, discount, codFee, total: afterDiscount + codFee };
+  const codFee = payMethod === "cod" ? COD_FEE : 0;
+  return { subtotal, discount, afterDiscount, codFee, total: afterDiscount + codFee };
 }
 
 function updateCart() {
