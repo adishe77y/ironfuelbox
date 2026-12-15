@@ -454,7 +454,7 @@ nav {
   background-color: #0e0e10;
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 8px 8px;
-  padding: 56px 0 64px;
+  padding: 32px 0 36px;
 }
 
 .connect-box {
@@ -463,15 +463,15 @@ nav {
 
 .connect-kicker {
   color: var(--hot);
-  font-size: 0.72rem;
+  font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .connect-title {
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
   text-transform: uppercase;
   line-height: 0.95;
   color: var(--text);
@@ -484,46 +484,44 @@ nav {
 .social-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 22px 0 22px;
+  gap: 10px;
+  margin: 12px 0 12px;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: rgba(215, 255, 30, 0.08);
-  border: 1px solid rgba(215, 255, 30, 0.28);
-  border-radius: var(--radius);
+  width: 16px;
+  height: 16px;
+  background: none;
+  border: 0;
   color: var(--hot);
   text-decoration: none;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 @media (hover: hover) {
   .social-link:hover {
-    background: var(--hot);
-    color: var(--hot-ink);
+    color: var(--text);
     transform: translateY(-2px);
   }
 }
 
 .social-link svg {
-  width: 24px;
-  height: 24px;
+  width: 14px;
+  height: 14px;
   fill: currentColor;
 }
 
 .connect-phone {
   display: inline-block;
   font-family: "Bebas Neue", Impact, sans-serif;
-  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
   letter-spacing: 0.05em;
   color: var(--hot);
   text-decoration: none;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   border-bottom: 2px solid var(--hot);
   line-height: 1.05;
   transition: color 0.18s ease, border-color 0.18s ease;
@@ -1208,13 +1206,12 @@ legend {
 }
 
 .ads-dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 10px;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 8px;
+  padding: 10px 0;
+  background: var(--panel);
 }
 
 .ads-dots button {
