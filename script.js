@@ -7,30 +7,35 @@ const SHOP = {
 const MAX_QTY = 5;
 const COD_FEE = 20;
 
+// percent: discount %, minOrder: coupon works only when subtotal is MORE than this
 const COUPONS = {
-  IRON5: { percent: 5 }
+  IRON5: { percent: 5, minOrder: 0 },
+  IFR2:  { percent: 2, minOrder: 500 }
 };
 
+// Enter only mrp and price. Discount % is calculated automatically.
 const PRODUCTS = [
-  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, discount: 34.33, stock: 80,
+  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, price: 459, stock: 80,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Watermelon Wave flavour", "122g pack (33 servings)"] },
-  { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, discount: 35.62, stock: 20,
+  { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, price: 450, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Kiwi Kick flavour", "122g pack (33 servings)"] },
-  { id: 3, name: "WELLCORE CREATINE FRUIT FUSION (122G)", category: "Creatine", image: "c03.png", mrp: 699, discount: 35.77, stock: 20,
+  { id: 3, name: "WELLCORE CREATINE FRUIT FUSION (122G)", category: "Creatine", image: "c03.png", mrp: 699, price: 449, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Fruit Fusion flavour", "122g pack (33 servings)"] },
-  { id: 4, name: "NUTS'MOR PROTEIN OATS (YOGURT BERRY)", category: "OATS", image: "o01.png", mrp: 699, discount: 21.4, stock: 20,
+  { id: 4, name: "NUTS'MOR PROTEIN OATS (YOGURT BERRY)", category: "OATS", image: "o01.png", mrp: 699, price: 549, stock: 20,
     desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fibre breakfast.",
     highlights: ["23g protein per serving (goodness of whey)", "Yogurt Berry flavour, rich in fibre", "No artificial sweeteners or preservatives"] },
-  { id: 5, name: "NUTS'MOR PROTEIN OATS (PIÑA COLADA)", category: "OATS", image: "o02.png", mrp: 699, discount: 21.8, stock: 35,
+  { id: 5, name: "NUTS'MOR PROTEIN OATS (PIÑA COLADA)", category: "OATS", image: "o02.png", mrp: 699, price: 547, stock: 35,
     desc: "100% whole-grain rolled oats with 23g whey protein for a tasty, high-fibre breakfast.",
     highlights: ["23g protein per serving (goodness of whey)", "Piña Colada flavour, rich in fibre", "No artificial sweeteners or preservatives"] }
 ];
 
+// Discount is calculated from MRP and offer price
 PRODUCTS.forEach(p => {
-  p.price = Math.round(p.mrp * (1 - p.discount / 100));
+  p.discount = p.mrp > p.price ? Math.round((p.mrp - p.price) / p.mrp * 100) : 0;
+  if (p.price > p.mrp) console.warn("Offer price is higher than MRP for:", p.name);
 });
 
 const CATEGORIES = ["All", "Protein", "Creatine", "OATS", "Others"];
@@ -320,10 +325,14 @@ function selectedPayMethod() {
   return checked ? checked.value : "cod";
 }
 
+function couponEligible(code, subtotal) {
+  return subtotal > COUPONS[code].minOrder;
+}
+
 function couponDiscount(subtotal) {
   if (!appliedCoupon) return 0;
-  const c = COUPONS[appliedCoupon];
-  return Math.round(subtotal * c.percent / 100);
+  if (!couponEligible(appliedCoupon, subtotal)) return 0;
+  return Math.round(subtotal * COUPONS[appliedCoupon].percent / 100);
 }
 
 function totals(list = lines(), payMethod = null) {
@@ -385,6 +394,7 @@ function updateCart() {
 
   renderGrid();
   if (detailId) renderDetailState();
+  syncCouponMsg();
 }
 
 function buyNow(id, qty) {
@@ -466,6 +476,16 @@ function setCouponMsg(text, type, showRemove) {
   }
 }
 
+function syncCouponMsg() {
+  if (!appliedCoupon) return;
+  const subtotal = totals(orderLines()).subtotal;
+  if (couponEligible(appliedCoupon, subtotal)) {
+    setCouponMsg(COUPONS[appliedCoupon].percent + "% discount applied", "ok", true);
+  } else {
+    setCouponMsg(appliedCoupon + " needs an order above ₹" + COUPONS[appliedCoupon].minOrder + ". Add more items to use it.", "error", true);
+  }
+}
+
 function applyCoupon() {
   const code = $("couponInput").value.trim().toUpperCase();
   if (!code) {
@@ -478,9 +498,15 @@ function applyCoupon() {
     refreshTotals();
     return;
   }
+  const subtotal = totals(orderLines()).subtotal;
+  if (!couponEligible(code, subtotal)) {
+    appliedCoupon = null;
+    setCouponMsg("Order must be above ₹" + COUPONS[code].minOrder + " to use " + code, "error", false);
+    refreshTotals();
+    return;
+  }
   appliedCoupon = code;
   $("couponInput").value = code;
-  setCouponMsg(COUPONS[code].percent + "% discount applied", "ok", true);
   refreshTotals();
 }
 
@@ -503,7 +529,10 @@ function showView(view) {
   $("checkoutView").hidden = view !== "checkout";
   $("doneView").hidden = view !== "done";
   $("panelTitle").textContent = view === "cart" ? "Cart" : view === "checkout" ? "Checkout" : "Thank you";
-  if (view === "checkout") renderSummary();
+  if (view === "checkout") {
+    renderSummary();
+    syncCouponMsg();
+  }
 }
 
 $("cartBtn").onclick = () => { buyNowItem = null; showView("cart"); openPanel(); };
