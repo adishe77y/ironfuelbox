@@ -8,11 +8,11 @@ const MAX_QTY = 5;
 const COD_FEE = 20;
 
 const COUPONS = {
-  IRON100: { percent: 100 }
+  IRON5: { percent: 5 }
 };
 
 const PRODUCTS = [
-  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, discount: 22, stock: 80,
+  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, discount: 64.38, stock: 80,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Watermelon Wave flavour", "122g pack (33 servings)"] },
   { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, discount: 21, stock: 20,
