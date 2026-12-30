@@ -27,13 +27,13 @@ const COUPONS = {
 // To ADD a product: copy one block, give it a NEW id
 // To REMOVE a product: delete its whole block
 const PRODUCTS = [
-  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, price: 429, stock: 80,
+  { id: 1, name: "WELLCORE CREATINE WATERMELON WAVE (122G)", category: "Creatine", image: "c01.png", mrp: 699, price: 529, stock: 80,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Watermelon Wave flavour", "122g pack (33 servings)"] },
-  { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, price: 419, stock: 20,
+  { id: 2, name: "WELLCORE CREATINE KIWI KICK (122G)", category: "Creatine", image: "c02.png", mrp: 699, price: 519, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Kiwi Kick flavour", "122g pack (33 servings)"] },
-  { id: 3, name: "WELLCORE CREATINE FRUIT FUSION (122G)", category: "Creatine", image: "c03.png", mrp: 699, price: 418, stock: 20,
+  { id: 3, name: "WELLCORE CREATINE FRUIT FUSION (122G)", category: "Creatine", image: "c03.png", mrp: 699, price: 518, stock: 20,
     desc: "Micronised creatine monohydrate to support strength, power, and faster recovery.",
     highlights: ["3g micronised creatine per serving", "Fruit Fusion flavour", "122g pack (33 servings)"] },
   { id: 4, name: "NUTS'MOR PROTEIN OATS (YOGURT BERRY)", category: "OATS", image: "o01.png", mrp: 699, price: 549, stock: 20,
